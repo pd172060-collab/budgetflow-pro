@@ -1,6 +1,5 @@
 "use client";
 
-import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import * as z from "zod";
@@ -61,7 +60,12 @@ export function BudgetRequestForm({
             <FormItem>
               <FormLabel>Amount (₹)</FormLabel>
               <FormControl>
-                <Input type="number" placeholder="e.g., 500.00" {...field} />
+                <Input
+                  type="number"
+                  placeholder="e.g., 500.00"
+                  {...field}
+                  value={field.value ?? ""}
+                />
               </FormControl>
               <FormMessage />
             </FormItem>
