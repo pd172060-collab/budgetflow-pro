@@ -172,14 +172,14 @@ export default function DashboardPage() {
                     <CheckCircle2 className="h-4 w-4 mr-2 text-chart-2" />
                     <span className="text-sm">Approved: </span>
                     <span className="font-semibold ml-auto">
-                      ${item.approvedAmount.toLocaleString()}
+                      ₹{item.approvedAmount.toLocaleString()}
                     </span>
                   </div>
                   <div className="flex items-center">
                     <Hourglass className="h-4 w-4 mr-2 text-chart-4" />
                     <span className="text-sm">Pending: </span>
                     <span className="font-semibold ml-auto">
-                      ${item.pendingAmount.toLocaleString()}
+                      ₹{item.pendingAmount.toLocaleString()}
                     </span>
                   </div>
                 </CardContent>

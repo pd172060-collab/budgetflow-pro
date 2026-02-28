@@ -66,7 +66,7 @@ export default function BudgetRequestItem({
         <div className="flex justify-between items-start">
           <div>
             <CardTitle className="text-lg">
-              ${request.amount.toLocaleString()}
+              ₹{request.amount.toLocaleString()}
             </CardTitle>
             <CardDescription>For {request.budgetType.name}</CardDescription>
           </div>

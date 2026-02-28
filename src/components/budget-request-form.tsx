@@ -59,7 +59,7 @@ export function BudgetRequestForm({
           name="amount"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>Amount ($)</FormLabel>
+              <FormLabel>Amount (₹)</FormLabel>
               <FormControl>
                 <Input type="number" placeholder="e.g., 500.00" {...field} />
               </FormControl>
