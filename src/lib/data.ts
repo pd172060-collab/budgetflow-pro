@@ -8,12 +8,14 @@ export const users: User[] = [
     name: "Sarah (Requester)",
     role: UserRole.Requester,
     avatarUrl: PlaceHolderImages.find((p) => p.id === "user-avatar-1")!.imageUrl,
+    password: "password123",
   },
   {
     id: "user-2",
     name: "David (Approver)",
     role: UserRole.Approver,
     avatarUrl: PlaceHolderImages.find((p) => p.id === "user-avatar-2")!.imageUrl,
+    password: "password123",
   },
 ];
 
