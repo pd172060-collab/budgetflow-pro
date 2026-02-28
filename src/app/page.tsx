@@ -8,14 +8,15 @@ import { useUser } from "@/app/providers/user-provider";
 import { Header } from "@/components/header";
 import { SummaryCard } from "@/components/summary-card";
 import BudgetRequestList from "@/components/budget-request-list";
-import { Hourglass, CheckCircle2, XCircle } from "lucide-react";
+import { Hourglass, CheckCircle2, XCircle, Tag } from "lucide-react";
 import type * as z from "zod";
 import type { budgetRequestFormSchema } from "@/components/budget-request-form";
 import { Skeleton } from "@/components/ui/skeleton";
 
 export default function DashboardPage() {
   const { user } = useUser();
-  const [requests, setRequests] = useState<BudgetRequest[]>(initialBudgetRequests);
+  const [requests, setRequests] =
+    useState<BudgetRequest[]>(initialBudgetRequests);
 
   const handleAddRequest = (data: z.infer<typeof budgetRequestFormSchema>) => {
     if (!user) return;
@@ -56,6 +57,18 @@ export default function DashboardPage() {
     );
   }, [requests]);
 
+  const breakdownByType = useMemo(() => {
+    return budgetTypes.map((type) => {
+      const count = requests.filter(
+        (req) => req.budgetTypeId === type.id
+      ).length;
+      return {
+        ...type,
+        count,
+      };
+    });
+  }, [requests]);
+
   const enrichedRequests = useMemo(() => {
     return requests
       .map((req) => ({
@@ -80,6 +93,18 @@ export default function DashboardPage() {
           <section>
             <Skeleton className="h-10 w-64 mb-4" />
             <div className="grid gap-4 md:grid-cols-3">
+              <Skeleton className="h-28" />
+              <Skeleton className="h-28" />
+              <Skeleton className="h-28" />
+            </div>
+          </section>
+          <section>
+            <Skeleton className="h-8 w-56 mb-4" />
+            <div className="grid gap-4 grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
+              <Skeleton className="h-28" />
+              <Skeleton className="h-28" />
+              <Skeleton className="h-28" />
+              <Skeleton className="h-28" />
               <Skeleton className="h-28" />
               <Skeleton className="h-28" />
               <Skeleton className="h-28" />
@@ -118,6 +143,23 @@ export default function DashboardPage() {
               icon={XCircle}
               className="text-destructive"
             />
+          </div>
+        </section>
+
+        <section>
+          <h3 className="text-2xl font-headline font-bold mb-4">
+            Breakdown by Category
+          </h3>
+          <div className="grid gap-4 grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
+            {breakdownByType.map((item) => (
+              <SummaryCard
+                key={item.id}
+                title={item.name}
+                value={item.count}
+                icon={Tag}
+                className="text-primary"
+              />
+            ))}
           </div>
         </section>
 
