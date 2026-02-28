@@ -25,6 +25,7 @@ import type { budgetRequestFormSchema } from "./budget-request-form";
 import type { BudgetType } from "@/lib/types";
 import { PlusCircle, LogOut } from "lucide-react";
 import type { z } from "zod";
+import { ThemeToggle } from "./theme-toggle";
 
 type HeaderProps = {
   budgetTypes: BudgetType[];
@@ -70,6 +71,8 @@ export function Header({ budgetTypes, onAddRequest }: HeaderProps) {
             />
           </DialogContent>
         </Dialog>
+
+        <ThemeToggle />
 
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
