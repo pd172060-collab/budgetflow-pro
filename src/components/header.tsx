@@ -23,7 +23,7 @@ import {
 import { BudgetRequestForm } from "./budget-request-form";
 import type { budgetRequestFormSchema } from "./budget-request-form";
 import type { BudgetType } from "@/lib/types";
-import { PlusCircle } from "lucide-react";
+import { PlusCircle, LogOut } from "lucide-react";
 import type { z } from "zod";
 
 type HeaderProps = {
@@ -39,6 +39,10 @@ export function Header({ budgetTypes, onAddRequest }: HeaderProps) {
     onAddRequest(data);
     setFormOpen(false);
   };
+
+  if (!user) {
+    return null;
+  }
 
   return (
     <header className="bg-card border-b p-4 flex justify-between items-center sticky top-0 z-10">
@@ -100,6 +104,11 @@ export function Header({ budgetTypes, onAddRequest }: HeaderProps) {
                 {u.name}
               </DropdownMenuItem>
             ))}
+            <DropdownMenuSeparator />
+            <DropdownMenuItem onSelect={() => setUser(null)}>
+              <LogOut className="mr-2 h-4 w-4" />
+              <span>Log out</span>
+            </DropdownMenuItem>
           </DropdownMenuContent>
         </DropdownMenu>
       </div>

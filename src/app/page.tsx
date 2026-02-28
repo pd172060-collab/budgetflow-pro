@@ -11,12 +11,14 @@ import BudgetRequestList from "@/components/budget-request-list";
 import { Hourglass, CheckCircle2, XCircle } from "lucide-react";
 import type * as z from "zod";
 import type { budgetRequestFormSchema } from "@/components/budget-request-form";
+import { Skeleton } from "@/components/ui/skeleton";
 
 export default function DashboardPage() {
   const { user } = useUser();
   const [requests, setRequests] = useState<BudgetRequest[]>(initialBudgetRequests);
 
   const handleAddRequest = (data: z.infer<typeof budgetRequestFormSchema>) => {
+    if (!user) return;
     const newRequest: BudgetRequest = {
       id: `req-${Date.now()}`,
       userId: user.id,
@@ -63,6 +65,33 @@ export default function DashboardPage() {
       }))
       .sort((a, b) => b.createdAt.getTime() - a.createdAt.getTime());
   }, [requests]);
+
+  if (!user) {
+    return (
+      <div className="flex flex-col h-screen bg-background">
+        <header className="bg-card border-b p-4 flex justify-between items-center sticky top-0 z-10">
+          <Skeleton className="h-8 w-40" />
+          <div className="flex items-center gap-4">
+            <Skeleton className="h-10 w-28" />
+            <Skeleton className="h-10 w-10 rounded-full" />
+          </div>
+        </header>
+        <main className="flex-1 overflow-y-auto p-4 md:p-8 space-y-8">
+          <section>
+            <Skeleton className="h-10 w-64 mb-4" />
+            <div className="grid gap-4 md:grid-cols-3">
+              <Skeleton className="h-28" />
+              <Skeleton className="h-28" />
+              <Skeleton className="h-28" />
+            </div>
+          </section>
+          <section>
+            <Skeleton className="h-96" />
+          </section>
+        </main>
+      </div>
+    );
+  }
 
   return (
     <div className="flex flex-col h-screen bg-background">

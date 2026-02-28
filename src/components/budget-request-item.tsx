@@ -39,6 +39,10 @@ export default function BudgetRequestItem({
   const [comments, setComments] = useState("");
   const [isCommenting, setIsCommenting] = useState<RequestStatus | null>(null);
 
+  if (!user) {
+    return null;
+  }
+
   const canApprove =
     user.role === UserRole.Approver && request.status === RequestStatus.Pending;
 

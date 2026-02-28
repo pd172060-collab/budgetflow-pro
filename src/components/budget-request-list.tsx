@@ -25,6 +25,10 @@ export default function BudgetRequestList({
   const { user } = useUser();
   const tabs = [RequestStatus.Pending, RequestStatus.Approved, RequestStatus.Declined];
 
+  if (!user) {
+    return null;
+  }
+
   const filteredRequests =
     user.role === "Requester"
       ? requests.filter((r) => r.userId === user.id)

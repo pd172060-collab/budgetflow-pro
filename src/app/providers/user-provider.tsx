@@ -1,19 +1,31 @@
 "use client";
 
-import React, { createContext, useContext, useState, useMemo } from "react";
+import React, { createContext, useContext, useState, useMemo, useEffect } from "react";
+import { usePathname, useRouter } from "next/navigation";
 import { users } from "@/lib/data";
 import type { User } from "@/lib/types";
 
 interface UserContextType {
-  user: User;
-  setUser: (user: User) => void;
+  user: User | null;
+  setUser: (user: User | null) => void;
   availableUsers: User[];
 }
 
 const UserContext = createContext<UserContextType | undefined>(undefined);
 
 export function UserProvider({ children }: { children: React.ReactNode }) {
-  const [currentUser, setCurrentUser] = useState<User>(users[0]);
+  const [currentUser, setCurrentUser] = useState<User | null>(null);
+  const router = useRouter();
+  const pathname = usePathname();
+
+  useEffect(() => {
+    if (!currentUser && pathname !== "/login") {
+      router.push("/login");
+    }
+    if (currentUser && pathname === "/login") {
+      router.push("/");
+    }
+  }, [currentUser, pathname, router]);
 
   const value = useMemo(
     () => ({
