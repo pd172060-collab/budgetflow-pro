@@ -12,6 +12,7 @@ import { Hourglass, CheckCircle2, XCircle, Tag } from "lucide-react";
 import type * as z from "zod";
 import type { budgetRequestFormSchema } from "@/components/budget-request-form";
 import { Skeleton } from "@/components/ui/skeleton";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 
 export default function DashboardPage() {
   const { user } = useUser();
@@ -59,12 +60,19 @@ export default function DashboardPage() {
 
   const breakdownByType = useMemo(() => {
     return budgetTypes.map((type) => {
-      const count = requests.filter(
+      const requestsForType = requests.filter(
         (req) => req.budgetTypeId === type.id
+      );
+      const approved = requestsForType.filter(
+        (req) => req.status === RequestStatus.Approved
+      ).length;
+      const pending = requestsForType.filter(
+        (req) => req.status === RequestStatus.Pending
       ).length;
       return {
         ...type,
-        count,
+        approved,
+        pending,
       };
     });
   }, [requests]);
@@ -152,13 +160,26 @@ export default function DashboardPage() {
           </h3>
           <div className="grid gap-4 grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
             {breakdownByType.map((item) => (
-              <SummaryCard
-                key={item.id}
-                title={item.name}
-                value={item.count}
-                icon={Tag}
-                className="text-primary"
-              />
+              <Card key={item.id}>
+                <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+                  <CardTitle className="text-sm font-medium">
+                    {item.name}
+                  </CardTitle>
+                  <Tag className="h-4 w-4 text-muted-foreground" />
+                </CardHeader>
+                <CardContent className="space-y-2">
+                  <div className="flex items-center">
+                    <CheckCircle2 className="h-4 w-4 mr-2 text-chart-2" />
+                    <span className="text-sm">Approved: </span>
+                    <span className="font-semibold ml-auto">{item.approved}</span>
+                  </div>
+                  <div className="flex items-center">
+                    <Hourglass className="h-4 w-4 mr-2 text-chart-4" />
+                    <span className="text-sm">Pending: </span>
+                    <span className="font-semibold ml-auto">{item.pending}</span>
+                  </div>
+                </CardContent>
+              </Card>
             ))}
           </div>
         </section>
