@@ -63,16 +63,16 @@ export default function DashboardPage() {
       const requestsForType = requests.filter(
         (req) => req.budgetTypeId === type.id
       );
-      const approved = requestsForType.filter(
-        (req) => req.status === RequestStatus.Approved
-      ).length;
-      const pending = requestsForType.filter(
-        (req) => req.status === RequestStatus.Pending
-      ).length;
+      const approvedAmount = requestsForType
+        .filter((req) => req.status === RequestStatus.Approved)
+        .reduce((sum, req) => sum + req.amount, 0);
+      const pendingAmount = requestsForType
+        .filter((req) => req.status === RequestStatus.Pending)
+        .reduce((sum, req) => sum + req.amount, 0);
       return {
         ...type,
-        approved,
-        pending,
+        approvedAmount,
+        pendingAmount,
       };
     });
   }, [requests]);
@@ -171,12 +171,16 @@ export default function DashboardPage() {
                   <div className="flex items-center">
                     <CheckCircle2 className="h-4 w-4 mr-2 text-chart-2" />
                     <span className="text-sm">Approved: </span>
-                    <span className="font-semibold ml-auto">{item.approved}</span>
+                    <span className="font-semibold ml-auto">
+                      ${item.approvedAmount.toLocaleString()}
+                    </span>
                   </div>
                   <div className="flex items-center">
                     <Hourglass className="h-4 w-4 mr-2 text-chart-4" />
                     <span className="text-sm">Pending: </span>
-                    <span className="font-semibold ml-auto">{item.pending}</span>
+                    <span className="font-semibold ml-auto">
+                      ${item.pendingAmount.toLocaleString()}
+                    </span>
                   </div>
                 </CardContent>
               </Card>
