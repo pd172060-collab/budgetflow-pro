@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { useUser } from "@/app/providers/user-provider";
+import { useAppContext } from "@/app/providers/user-provider";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import {
@@ -17,7 +17,6 @@ import {
   DialogContent,
   DialogHeader,
   DialogTitle,
-  DialogTrigger,
   DialogDescription,
 } from "@/components/ui/dialog";
 import { BudgetRequestForm } from "./budget-request-form";
@@ -33,7 +32,7 @@ type HeaderProps = {
 };
 
 export function Header({ budgetTypes, onAddRequest }: HeaderProps) {
-  const { user, setUser } = useUser();
+  const { user, setUser } = useAppContext();
   const [isFormOpen, setFormOpen] = useState(false);
 
   const handleFormSubmit = (data: z.infer<typeof budgetRequestFormSchema>) => {

@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import { useUser } from "@/app/providers/user-provider";
+import { useAppContext } from "@/app/providers/user-provider";
 import {
   Card,
   CardHeader,
@@ -19,7 +19,7 @@ import type { User } from "@/lib/types";
 import { ArrowLeft } from "lucide-react";
 
 export default function LoginPage() {
-  const { availableUsers, setUser } = useUser();
+  const { availableUsers, setUser } = useAppContext();
   const router = useRouter();
   const { toast } = useToast();
   const [selectedUser, setSelectedUser] = useState<User | null>(null);

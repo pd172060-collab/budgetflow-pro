@@ -1,50 +1,24 @@
 "use client";
 
-import { useState, useMemo } from "react";
-import { initialBudgetRequests, budgetTypes, users } from "@/lib/data";
-import type { BudgetRequest } from "@/lib/types";
+import { useMemo } from "react";
+import { users } from "@/lib/data";
 import { RequestStatus } from "@/lib/types";
-import { useUser } from "@/app/providers/user-provider";
+import { useAppContext } from "@/app/providers/user-provider";
 import { Header } from "@/components/header";
 import { SummaryCard } from "@/components/summary-card";
 import BudgetRequestList from "@/components/budget-request-list";
 import { Hourglass, CheckCircle2, XCircle, Tag } from "lucide-react";
-import type * as z from "zod";
-import type { budgetRequestFormSchema } from "@/components/budget-request-form";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 
 export default function DashboardPage() {
-  const { user } = useUser();
-  const [requests, setRequests] =
-    useState<BudgetRequest[]>(initialBudgetRequests);
-
-  const handleAddRequest = (data: z.infer<typeof budgetRequestFormSchema>) => {
-    if (!user) return;
-    const newRequest: BudgetRequest = {
-      id: `req-${Date.now()}`,
-      userId: user.id,
-      ...data,
-      status: RequestStatus.Pending,
-      createdAt: new Date(),
-      updatedAt: new Date(),
-    };
-    setRequests((prev) => [newRequest, ...prev]);
-  };
-
-  const handleUpdateRequestStatus = (
-    requestId: string,
-    status: RequestStatus,
-    comments?: string
-  ) => {
-    setRequests((prev) =>
-      prev.map((req) =>
-        req.id === requestId
-          ? { ...req, status, comments, updatedAt: new Date() }
-          : req
-      )
-    );
-  };
+  const {
+    user,
+    requests,
+    budgetTypes,
+    addRequest,
+    updateRequestStatus,
+  } = useAppContext();
 
   const summary = useMemo(() => {
     return requests.reduce(
@@ -75,7 +49,7 @@ export default function DashboardPage() {
         pendingAmount,
       };
     });
-  }, [requests]);
+  }, [requests, budgetTypes]);
 
   const enrichedRequests = useMemo(() => {
     return requests
@@ -85,7 +59,7 @@ export default function DashboardPage() {
         budgetType: budgetTypes.find((bt) => bt.id === req.budgetTypeId)!,
       }))
       .sort((a, b) => b.createdAt.getTime() - a.createdAt.getTime());
-  }, [requests]);
+  }, [requests, budgetTypes]);
 
   if (!user) {
     return (
@@ -128,7 +102,7 @@ export default function DashboardPage() {
 
   return (
     <div className="flex flex-col h-screen bg-background">
-      <Header budgetTypes={budgetTypes} onAddRequest={handleAddRequest} />
+      <Header budgetTypes={budgetTypes} onAddRequest={addRequest} />
       <main className="flex-1 overflow-y-auto p-4 md:p-8 space-y-8">
         <section>
           <h2 className="text-3xl font-headline font-bold mb-4">Dashboard</h2>
@@ -191,7 +165,7 @@ export default function DashboardPage() {
         <section>
           <BudgetRequestList
             requests={enrichedRequests}
-            onUpdateRequestStatus={handleUpdateRequestStatus}
+            onUpdateRequestStatus={updateRequestStatus}
           />
         </section>
       </main>

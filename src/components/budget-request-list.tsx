@@ -1,6 +1,6 @@
 "use client";
 
-import { useUser } from "@/app/providers/user-provider";
+import { useAppContext } from "@/app/providers/user-provider";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import BudgetRequestItem from "./budget-request-item";
 import { RequestStatus } from "@/lib/types";
@@ -22,7 +22,7 @@ export default function BudgetRequestList({
   requests,
   onUpdateRequestStatus,
 }: BudgetRequestListProps) {
-  const { user } = useUser();
+  const { user } = useAppContext();
   const tabs = [RequestStatus.Pending, RequestStatus.Approved, RequestStatus.Declined];
 
   if (!user) {

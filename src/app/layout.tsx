@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import './globals.css';
-import { UserProvider } from './providers/user-provider';
+import { AppProvider } from './providers/user-provider';
 import { Toaster } from '@/components/ui/toaster';
 import { ThemeProvider } from './providers/theme-provider';
 
@@ -35,10 +35,10 @@ export default function RootLayout({
           enableSystem
           disableTransitionOnChange
         >
-          <UserProvider>
+          <AppProvider>
             {children}
             <Toaster />
-          </UserProvider>
+          </AppProvider>
         </ThemeProvider>
       </body>
     </html>

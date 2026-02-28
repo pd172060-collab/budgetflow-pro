@@ -1,20 +1,39 @@
 "use client";
 
-import React, { createContext, useContext, useState, useMemo, useEffect } from "react";
+import React, {
+  createContext,
+  useContext,
+  useState,
+  useMemo,
+  useEffect,
+} from "react";
 import { usePathname, useRouter } from "next/navigation";
-import { users } from "@/lib/data";
-import type { User } from "@/lib/types";
+import { users, initialBudgetRequests, budgetTypes } from "@/lib/data";
+import type { User, BudgetRequest, BudgetType } from "@/lib/types";
+import { RequestStatus } from "@/lib/types";
+import type { z } from "zod";
+import type { budgetRequestFormSchema } from "@/components/budget-request-form";
 
-interface UserContextType {
+interface AppContextType {
   user: User | null;
   setUser: (user: User | null) => void;
   availableUsers: User[];
+  requests: BudgetRequest[];
+  budgetTypes: BudgetType[];
+  addRequest: (data: z.infer<typeof budgetRequestFormSchema>) => void;
+  updateRequestStatus: (
+    requestId: string,
+    status: RequestStatus,
+    comments?: string
+  ) => void;
 }
 
-const UserContext = createContext<UserContextType | undefined>(undefined);
+const AppContext = createContext<AppContextType | undefined>(undefined);
 
-export function UserProvider({ children }: { children: React.ReactNode }) {
+export function AppProvider({ children }: { children: React.ReactNode }) {
   const [currentUser, setCurrentUser] = useState<User | null>(null);
+  const [requests, setRequests] =
+    useState<BudgetRequest[]>(initialBudgetRequests);
   const router = useRouter();
   const pathname = usePathname();
 
@@ -27,24 +46,53 @@ export function UserProvider({ children }: { children: React.ReactNode }) {
     }
   }, [currentUser, pathname, router]);
 
+  const addRequest = (data: z.infer<typeof budgetRequestFormSchema>) => {
+    if (!currentUser) return;
+    const newRequest: BudgetRequest = {
+      id: `req-${Date.now()}`,
+      userId: currentUser.id,
+      ...data,
+      status: RequestStatus.Pending,
+      createdAt: new Date(),
+      updatedAt: new Date(),
+    };
+    setRequests((prev) => [newRequest, ...prev]);
+  };
+
+  const updateRequestStatus = (
+    requestId: string,
+    status: RequestStatus,
+    comments?: string
+  ) => {
+    setRequests((prev) =>
+      prev.map((req) =>
+        req.id === requestId
+          ? { ...req, status, comments, updatedAt: new Date() }
+          : req
+      )
+    );
+  };
+
   const value = useMemo(
     () => ({
       user: currentUser,
       setUser: setCurrentUser,
       availableUsers: users,
+      requests,
+      budgetTypes,
+      addRequest,
+      updateRequestStatus,
     }),
-    [currentUser]
+    [currentUser, requests]
   );
 
-  return (
-    <UserContext.Provider value={value}>{children}</UserContext.Provider>
-  );
+  return <AppContext.Provider value={value}>{children}</AppContext.Provider>;
 }
 
-export function useUser() {
-  const context = useContext(UserContext);
+export function useAppContext() {
+  const context = useContext(AppContext);
   if (context === undefined) {
-    throw new Error("useUser must be used within a UserProvider");
+    throw new Error("useAppContext must be used within an AppProvider");
   }
   return context;
 }

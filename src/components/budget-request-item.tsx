@@ -16,7 +16,7 @@ import {
 import { Textarea } from "@/components/ui/textarea";
 import { RequestStatus, UserRole } from "@/lib/types";
 import type { BudgetRequest, User, BudgetType } from "@/lib/types";
-import { useUser } from "@/app/providers/user-provider";
+import { useAppContext } from "@/app/providers/user-provider";
 import { Check, X } from "lucide-react";
 import { cn } from "@/lib/utils";
 
@@ -35,7 +35,7 @@ export default function BudgetRequestItem({
   request,
   onUpdateRequestStatus,
 }: BudgetRequestItemProps) {
-  const { user } = useUser();
+  const { user } = useAppContext();
   const [comments, setComments] = useState("");
   const [isCommenting, setIsCommenting] = useState<RequestStatus | null>(null);
 
