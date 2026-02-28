@@ -33,7 +33,7 @@ type HeaderProps = {
 };
 
 export function Header({ budgetTypes, onAddRequest }: HeaderProps) {
-  const { user, availableUsers, setUser } = useUser();
+  const { user, setUser } = useUser();
   const [isFormOpen, setFormOpen] = useState(false);
 
   const handleFormSubmit = (data: z.infer<typeof budgetRequestFormSchema>) => {
@@ -96,17 +96,6 @@ export function Header({ budgetTypes, onAddRequest }: HeaderProps) {
                 </p>
               </div>
             </DropdownMenuLabel>
-            <DropdownMenuSeparator />
-            <DropdownMenuLabel>Switch User</DropdownMenuLabel>
-            {availableUsers.map((u) => (
-              <DropdownMenuItem
-                key={u.id}
-                onSelect={() => setUser(u)}
-                disabled={u.id === user.id}
-              >
-                {u.name}
-              </DropdownMenuItem>
-            ))}
             <DropdownMenuSeparator />
             <DropdownMenuItem onSelect={() => setUser(null)}>
               <LogOut className="mr-2 h-4 w-4" />
