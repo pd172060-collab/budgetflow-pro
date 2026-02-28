@@ -1,0 +1,34 @@
+export enum UserRole {
+  Requester = "Requester",
+  Approver = "Approver",
+}
+
+export type User = {
+  id: string;
+  name: string;
+  role: UserRole;
+  avatarUrl: string;
+};
+
+export enum RequestStatus {
+  Pending = "Pending",
+  Approved = "Approved",
+  Declined = "Declined",
+}
+
+export type BudgetType = {
+  id: string;
+  name: string;
+};
+
+export type BudgetRequest = {
+  id: string;
+  userId: string;
+  amount: number;
+  budgetTypeId: string;
+  description: string;
+  status: RequestStatus;
+  createdAt: Date;
+  updatedAt: Date;
+  comments?: string;
+};
