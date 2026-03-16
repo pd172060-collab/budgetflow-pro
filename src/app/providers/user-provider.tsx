@@ -14,6 +14,7 @@ import type { User, BudgetRequest, BudgetType } from "@/lib/types";
 import { RequestStatus, UserRole } from "@/lib/types";
 import type { z } from "zod";
 import type { budgetRequestFormSchema } from "@/components/budget-request-form";
+import { useToast } from "@/hooks/use-toast";
 
 interface AddUserData {
   name: string;
@@ -35,6 +36,7 @@ interface AppContextType {
   ) => void;
   updateUserRole: (userId: string, role: UserRole) => void;
   addUser: (data: AddUserData) => void;
+  removeUser: (userId: string) => void;
 }
 
 const AppContext = createContext<AppContextType | undefined>(undefined);
@@ -46,6 +48,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   const [availableUsers, setAvailableUsers] = useState<User[]>(initialUsers);
   const router = useRouter();
   const pathname = usePathname();
+  const { toast } = useToast();
 
   useEffect(() => {
     if (!currentUser && pathname !== "/login") {
@@ -111,6 +114,26 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     [currentUser]
   );
 
+  const removeUser = useCallback(
+    (userId: string) => {
+      if (!currentUser || currentUser.role !== UserRole.Admin) return;
+      if (userId === currentUser.id) {
+        toast({
+          variant: "destructive",
+          title: "Action Forbidden",
+          description: "You cannot remove yourself.",
+        });
+        return;
+      }
+      setAvailableUsers((prev) => prev.filter((user) => user.id !== userId));
+      toast({
+        title: "User Removed",
+        description: "The user has been successfully removed.",
+      });
+    },
+    [currentUser, toast]
+  );
+
   const value = useMemo(
     () => ({
       user: currentUser,
@@ -122,8 +145,9 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
       updateRequestStatus,
       updateUserRole,
       addUser,
+      removeUser,
     }),
-    [currentUser, requests, availableUsers, addUser]
+    [currentUser, requests, availableUsers, addUser, removeUser]
   );
 
   return <AppContext.Provider value={value}>{children}</AppContext.Provider>;
