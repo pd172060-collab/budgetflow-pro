@@ -21,7 +21,12 @@ export default function DashboardPage() {
   } = useAppContext();
 
   const summary = useMemo(() => {
-    return requests.reduce(
+    const relevantRequests =
+      user?.role === UserRole.Requester
+        ? requests.filter((req) => req.userId === user.id)
+        : requests;
+
+    return relevantRequests.reduce(
       (acc, req) => {
         if (req.status === RequestStatus.Pending) acc.pending++;
         if (req.status === RequestStatus.Approved) acc.approved++;
@@ -30,10 +35,15 @@ export default function DashboardPage() {
       },
       { pending: 0, approved: 0, declined: 0 }
     );
-  }, [requests]);
+  }, [requests, user]);
 
   const breakdownByType = useMemo(() => {
-    return budgetTypes.map((type) => {
+    const typesToDisplay =
+      user?.role === UserRole.Requester && user.departmentId
+        ? budgetTypes.filter((bt) => bt.id === user.departmentId)
+        : budgetTypes;
+
+    return typesToDisplay.map((type) => {
       const requestsForType = requests.filter(
         (req) => req.budgetTypeId === type.id
       );
@@ -49,7 +59,7 @@ export default function DashboardPage() {
         pendingAmount,
       };
     });
-  }, [requests, budgetTypes]);
+  }, [requests, budgetTypes, user]);
 
   const enrichedRequests = useMemo(() => {
     return requests
