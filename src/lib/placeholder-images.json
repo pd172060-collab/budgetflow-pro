@@ -1,16 +1,52 @@
 {
   "placeholderImages": [
     {
-      "id": "user-avatar-1",
-      "description": "Avatar for Sarah",
-      "imageUrl": "https://images.unsplash.com/photo-1609505848912-b7c3b8b4beda?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHx3b21hbiUyMHBvcnRyYWl0fGVufDB8fHx8MTc3MjI5NjAwNnww&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "woman portrait"
-    },
-    {
-      "id": "user-avatar-2",
+      "id": "user-avatar-approver",
       "description": "Avatar for David",
       "imageUrl": "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxtYW4lMjBwb3J0cmFpdHxlbnwwfHx8fDE3NzIyNTMwMjR8MA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "man portrait"
+    },
+    {
+      "id": "user-avatar-elec",
+      "description": "Avatar for Elec Requester",
+      "imageUrl": "https://picsum.photos/seed/10/200/200",
+      "imageHint": "person portrait"
+    },
+    {
+      "id": "user-avatar-mech",
+      "description": "Avatar for Mech Requester",
+      "imageUrl": "https://picsum.photos/seed/11/200/200",
+      "imageHint": "person portrait"
+    },
+    {
+      "id": "user-avatar-ups",
+      "description": "Avatar for Online UPS Requester",
+      "imageUrl": "https://picsum.photos/seed/12/200/200",
+      "imageHint": "person portrait"
+    },
+    {
+      "id": "user-avatar-tel",
+      "description": "Avatar for Telephone Requester",
+      "imageUrl": "https://picsum.photos/seed/13/200/200",
+      "imageHint": "person portrait"
+    },
+    {
+      "id": "user-avatar-cctv",
+      "description": "Avatar for CCTV Requester",
+      "imageUrl": "https://picsum.photos/seed/14/200/200",
+      "imageHint": "person portrait"
+    },
+    {
+      "id": "user-avatar-hw",
+      "description": "Avatar for Hardware Requester",
+      "imageUrl": "https://picsum.photos/seed/15/200/200",
+      "imageHint": "person portrait"
+    },
+    {
+      "id": "user-avatar-civil",
+      "description": "Avatar for Civil Requester",
+      "imageUrl": "https://picsum.photos/seed/16/200/200",
+      "imageHint": "person portrait"
     }
   ]
 }

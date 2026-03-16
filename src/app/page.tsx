@@ -2,7 +2,7 @@
 
 import { useMemo } from "react";
 import { users } from "@/lib/data";
-import { RequestStatus } from "@/lib/types";
+import { RequestStatus, UserRole } from "@/lib/types";
 import { useAppContext } from "@/app/providers/user-provider";
 import { Header } from "@/components/header";
 import { SummaryCard } from "@/components/summary-card";
@@ -61,6 +61,14 @@ export default function DashboardPage() {
       .sort((a, b) => b.createdAt.getTime() - a.createdAt.getTime());
   }, [requests, budgetTypes]);
 
+  const userBudgetTypes = useMemo(() => {
+    if (user?.role === UserRole.Requester && user.departmentId) {
+      return budgetTypes.filter((bt) => bt.id === user.departmentId);
+    }
+    // Approvers can create requests for any department
+    return budgetTypes;
+  }, [user, budgetTypes]);
+
   if (!user) {
     return (
       <div className="flex flex-col h-screen bg-background">
@@ -102,7 +110,7 @@ export default function DashboardPage() {
 
   return (
     <div className="flex flex-col h-screen bg-background">
-      <Header budgetTypes={budgetTypes} onAddRequest={addRequest} />
+      <Header budgetTypes={userBudgetTypes} onAddRequest={addRequest} />
       <main className="flex-1 overflow-y-auto p-4 md:p-8 space-y-8">
         <section>
           <h2 className="text-3xl font-headline font-bold mb-4">Dashboard</h2>

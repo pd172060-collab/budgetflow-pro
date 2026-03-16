@@ -9,6 +9,7 @@ export type User = {
   role: UserRole;
   avatarUrl: string;
   password?: string;
+  departmentId?: string;
 };
 
 export enum RequestStatus {

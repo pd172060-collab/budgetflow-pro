@@ -4,17 +4,77 @@ import { PlaceHolderImages } from "./placeholder-images";
 
 export const users: User[] = [
   {
-    id: "user-1",
-    name: "Sarah (Requester)",
+    id: "user-elec",
+    name: "Elec (Requester)",
     role: UserRole.Requester,
-    avatarUrl: PlaceHolderImages.find((p) => p.id === "user-avatar-1")!.imageUrl,
+    departmentId: "bt-1",
+    avatarUrl:
+      PlaceHolderImages.find((p) => p.id === "user-avatar-elec")?.imageUrl ?? "",
     password: "password123",
   },
   {
-    id: "user-2",
+    id: "user-mech",
+    name: "Mech (Requester)",
+    role: UserRole.Requester,
+    departmentId: "bt-2",
+    avatarUrl:
+      PlaceHolderImages.find((p) => p.id === "user-avatar-mech")?.imageUrl ?? "",
+    password: "password123",
+  },
+  {
+    id: "user-ups",
+    name: "Online UPS (Requester)",
+    role: UserRole.Requester,
+    departmentId: "bt-3",
+    avatarUrl:
+      PlaceHolderImages.find((p) => p.id === "user-avatar-ups")?.imageUrl ?? "",
+    password: "password123",
+  },
+  {
+    id: "user-tel",
+    name: "Telephone (Requester)",
+    role: UserRole.Requester,
+    departmentId: "bt-4",
+    avatarUrl:
+      PlaceHolderImages.find((p) => p.id === "user-avatar-tel")?.imageUrl ?? "",
+    password: "password123",
+  },
+  {
+    id: "user-cctv",
+    name: "CCTV (Requester)",
+    role: UserRole.Requester,
+    departmentId: "bt-5",
+    avatarUrl:
+      PlaceHolderImages.find((p) => p.id === "user-avatar-cctv")?.imageUrl ??
+      "",
+    password: "password123",
+  },
+  {
+    id: "user-hw",
+    name: "Hardware (Requester)",
+    role: UserRole.Requester,
+    departmentId: "bt-6",
+    avatarUrl:
+      PlaceHolderImages.find((p) => p.id === "user-avatar-hw")?.imageUrl ?? "",
+    password: "password123",
+  },
+  {
+    id: "user-civil",
+    name: "Civil (Requester)",
+    role: UserRole.Requester,
+    departmentId: "bt-7",
+    avatarUrl:
+      PlaceHolderImages.find((p) => p.id === "user-avatar-civil")?.imageUrl ??
+      "",
+    password: "password123",
+  },
+  {
+    id: "user-approver",
     name: "David (Approver)",
     role: UserRole.Approver,
-    avatarUrl: PlaceHolderImages.find((p) => p.id === "user-avatar-2")!.imageUrl,
+    avatarUrl:
+      PlaceHolderImages.find((p) => p.id === "user-avatar-approver")
+        ?.imageUrl ?? "",
     password: "password123",
   },
 ];
@@ -32,7 +92,7 @@ export const budgetTypes: BudgetType[] = [
 export const initialBudgetRequests: BudgetRequest[] = [
   {
     id: "req-1",
-    userId: "user-1",
+    userId: "user-elec",
     amount: 1500,
     budgetTypeId: "bt-1",
     description: "New wiring for the server room.",
@@ -42,7 +102,7 @@ export const initialBudgetRequests: BudgetRequest[] = [
   },
   {
     id: "req-2",
-    userId: "user-1",
+    userId: "user-hw",
     amount: 4500,
     budgetTypeId: "bt-6",
     description: "New laptops for the design team.",
@@ -53,7 +113,7 @@ export const initialBudgetRequests: BudgetRequest[] = [
   },
   {
     id: "req-3",
-    userId: "user-1",
+    userId: "user-ups",
     amount: 800,
     budgetTypeId: "bt-3",
     description: "Replacement batteries for the main UPS.",
@@ -64,7 +124,7 @@ export const initialBudgetRequests: BudgetRequest[] = [
   },
   {
     id: "req-4",
-    userId: "user-1",
+    userId: "user-civil",
     amount: 3200,
     budgetTypeId: "bt-7",
     description: "Minor office renovation for the new wing.",
