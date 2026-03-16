@@ -1,6 +1,7 @@
 export enum UserRole {
   Requester = "Requester",
   Approver = "Approver",
+  Admin = "Admin",
 }
 
 export type User = {

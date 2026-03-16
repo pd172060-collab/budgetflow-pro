@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { useRouter } from "next/navigation";
 import { useAppContext } from "@/app/providers/user-provider";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
@@ -23,7 +24,8 @@ import {
 import { BudgetRequestForm } from "./budget-request-form";
 import type { budgetRequestFormSchema } from "./budget-request-form";
 import type { BudgetType } from "@/lib/types";
-import { PlusCircle, LogOut } from "lucide-react";
+import { UserRole } from "@/lib/types";
+import { PlusCircle, LogOut, Users } from "lucide-react";
 import type { z } from "zod";
 import { ThemeToggle } from "./theme-toggle";
 
@@ -35,6 +37,7 @@ type HeaderProps = {
 export function Header({ budgetTypes, onAddRequest }: HeaderProps) {
   const { user, setUser } = useAppContext();
   const [isFormOpen, setFormOpen] = useState(false);
+  const router = useRouter();
 
   const handleFormSubmit = (data: z.infer<typeof budgetRequestFormSchema>) => {
     onAddRequest(data);
@@ -97,6 +100,12 @@ export function Header({ budgetTypes, onAddRequest }: HeaderProps) {
               </div>
             </DropdownMenuLabel>
             <DropdownMenuSeparator />
+            {user.role === UserRole.Admin && (
+              <DropdownMenuItem onSelect={() => router.push("/admin/users")}>
+                <Users className="mr-2 h-4 w-4" />
+                <span>Manage Users</span>
+              </DropdownMenuItem>
+            )}
             <DropdownMenuItem onSelect={() => setUser(null)}>
               <LogOut className="mr-2 h-4 w-4" />
               <span>Log out</span>

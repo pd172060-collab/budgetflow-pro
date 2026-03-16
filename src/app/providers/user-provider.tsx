@@ -8,9 +8,9 @@ import React, {
   useEffect,
 } from "react";
 import { usePathname, useRouter } from "next/navigation";
-import { users, initialBudgetRequests, budgetTypes } from "@/lib/data";
+import { initialUsers, initialBudgetRequests, budgetTypes } from "@/lib/data";
 import type { User, BudgetRequest, BudgetType } from "@/lib/types";
-import { RequestStatus } from "@/lib/types";
+import { RequestStatus, UserRole } from "@/lib/types";
 import type { z } from "zod";
 import type { budgetRequestFormSchema } from "@/components/budget-request-form";
 
@@ -26,6 +26,7 @@ interface AppContextType {
     status: RequestStatus,
     comments?: string
   ) => void;
+  updateUserRole: (userId: string, role: UserRole) => void;
 }
 
 const AppContext = createContext<AppContextType | undefined>(undefined);
@@ -34,6 +35,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   const [currentUser, setCurrentUser] = useState<User | null>(null);
   const [requests, setRequests] =
     useState<BudgetRequest[]>(initialBudgetRequests);
+  const [availableUsers, setAvailableUsers] = useState<User[]>(initialUsers);
   const router = useRouter();
   const pathname = usePathname();
 
@@ -73,17 +75,24 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     );
   };
 
+  const updateUserRole = (userId: string, role: UserRole) => {
+    setAvailableUsers((prev) =>
+      prev.map((user) => (user.id === userId ? { ...user, role } : user))
+    );
+  };
+
   const value = useMemo(
     () => ({
       user: currentUser,
       setUser: setCurrentUser,
-      availableUsers: users,
+      availableUsers,
       requests,
       budgetTypes,
       addRequest,
       updateRequestStatus,
+      updateUserRole,
     }),
-    [currentUser, requests]
+    [currentUser, requests, availableUsers]
   );
 
   return <AppContext.Provider value={value}>{children}</AppContext.Provider>;

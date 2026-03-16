@@ -2,7 +2,7 @@ import type { User, BudgetType, BudgetRequest } from "./types";
 import { UserRole, RequestStatus } from "./types";
 import { PlaceHolderImages } from "./placeholder-images";
 
-export const users: User[] = [
+export const initialUsers: User[] = [
   {
     id: "user-elec",
     name: "Elec (Requester)",
@@ -75,6 +75,15 @@ export const users: User[] = [
     avatarUrl:
       PlaceHolderImages.find((p) => p.id === "user-avatar-approver")
         ?.imageUrl ?? "",
+    password: "password123",
+  },
+  {
+    id: "user-admin",
+    name: "Supreme Admin",
+    role: UserRole.Admin,
+    avatarUrl:
+      PlaceHolderImages.find((p) => p.id === "user-avatar-admin")?.imageUrl ??
+      "",
     password: "password123",
   },
 ];

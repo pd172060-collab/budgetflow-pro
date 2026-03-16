@@ -47,6 +47,12 @@
       "description": "Avatar for Civil Requester",
       "imageUrl": "https://picsum.photos/seed/16/200/200",
       "imageHint": "person portrait"
+    },
+    {
+      "id": "user-avatar-admin",
+      "description": "Avatar for Admin",
+      "imageUrl": "https://picsum.photos/seed/admin/200/200",
+      "imageHint": "person portrait"
     }
   ]
 }

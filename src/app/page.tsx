@@ -1,7 +1,6 @@
 "use client";
 
 import { useMemo } from "react";
-import { users } from "@/lib/data";
 import { RequestStatus, UserRole } from "@/lib/types";
 import { useAppContext } from "@/app/providers/user-provider";
 import { Header } from "@/components/header";
@@ -18,6 +17,7 @@ export default function DashboardPage() {
     budgetTypes,
     addRequest,
     updateRequestStatus,
+    availableUsers,
   } = useAppContext();
 
   const summary = useMemo(() => {
@@ -65,17 +65,17 @@ export default function DashboardPage() {
     return requests
       .map((req) => ({
         ...req,
-        user: users.find((u) => u.id === req.userId)!,
+        user: availableUsers.find((u) => u.id === req.userId)!,
         budgetType: budgetTypes.find((bt) => bt.id === req.budgetTypeId)!,
       }))
       .sort((a, b) => b.createdAt.getTime() - a.createdAt.getTime());
-  }, [requests, budgetTypes]);
+  }, [requests, budgetTypes, availableUsers]);
 
   const userBudgetTypes = useMemo(() => {
     if (user?.role === UserRole.Requester && user.departmentId) {
       return budgetTypes.filter((bt) => bt.id === user.departmentId);
     }
-    // Approvers can create requests for any department
+    // Approvers and Admins can create requests for any department
     return budgetTypes;
   }, [user, budgetTypes]);
 
