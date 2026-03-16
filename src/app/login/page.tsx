@@ -1,6 +1,5 @@
 "use client";
 
-import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { useAppContext } from "@/app/providers/user-provider";
 import {
@@ -9,47 +8,55 @@ import {
   CardTitle,
   CardContent,
   CardFooter,
+  CardDescription,
 } from "@/components/ui/card";
-import { Avatar, AvatarImage, AvatarFallback } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
 import { useToast } from "@/hooks/use-toast";
-import type { User } from "@/lib/types";
-import { ArrowLeft } from "lucide-react";
+import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import * as z from "zod";
+import {
+  Form,
+  FormControl,
+  FormField,
+  FormItem,
+  FormLabel,
+  FormMessage,
+} from "@/components/ui/form";
+
+const loginFormSchema = z.object({
+  email: z.string().email("Invalid email address."),
+  password: z.string().min(1, "Password is required."),
+});
 
 export default function LoginPage() {
   const { availableUsers, setUser } = useAppContext();
   const router = useRouter();
   const { toast } = useToast();
-  const [selectedUser, setSelectedUser] = useState<User | null>(null);
-  const [password, setPassword] = useState("");
 
-  const handleLogin = () => {
-    if (!selectedUser) return;
+  const form = useForm<z.infer<typeof loginFormSchema>>({
+    resolver: zodResolver(loginFormSchema),
+    defaultValues: {
+      email: "",
+      password: "",
+    },
+  });
 
-    // In a real app, you'd have more secure password handling.
-    if (password === selectedUser.password) {
-      setUser(selectedUser);
+  const handleLogin = (values: z.infer<typeof loginFormSchema>) => {
+    const user = availableUsers.find((u) => u.email === values.email);
+
+    if (user && user.password === values.password) {
+      setUser(user);
       router.push("/");
     } else {
       toast({
         variant: "destructive",
         title: "Login Failed",
-        description: "Incorrect password. Please try again.",
+        description: "Incorrect email or password. Please try again.",
       });
-      setPassword("");
+      form.setValue("password", "");
     }
-  };
-
-  const handleUserSelect = (user: User) => {
-    setSelectedUser(user);
-    setPassword("");
-  };
-
-  const handleBack = () => {
-    setSelectedUser(null);
-    setPassword("");
   };
 
   return (
@@ -60,101 +67,54 @@ export default function LoginPage() {
             BudgetFlow Pro
           </h1>
           <p className="text-muted-foreground pt-2">
-            {selectedUser
-              ? `Logging in as ${selectedUser.name.split(" ")[0]}`
-              : "Please select a user to continue"}
+            Please sign in to continue
           </p>
         </div>
         <Card>
-          {!selectedUser ? (
-            <>
+          <Form {...form}>
+            <form onSubmit={form.handleSubmit(handleLogin)}>
               <CardHeader>
-                <CardTitle>Select User Profile</CardTitle>
+                <CardTitle>Sign In</CardTitle>
+                <CardDescription>
+                  Enter your credentials to access your account.
+                </CardDescription>
               </CardHeader>
               <CardContent className="space-y-4">
-                {availableUsers.map((user) => (
-                  <div
-                    key={user.id}
-                    className="flex items-center justify-between p-3 rounded-lg border hover:bg-accent hover:shadow-sm cursor-pointer transition-all"
-                    onClick={() => handleUserSelect(user)}
-                    onKeyDown={(e) =>
-                      e.key === "Enter" && handleUserSelect(user)
-                    }
-                    tabIndex={0}
-                    role="button"
-                  >
-                    <div className="flex items-center gap-4">
-                      <Avatar>
-                        <AvatarImage src={user.avatarUrl} alt={user.name} />
-                        <AvatarFallback>{user.name.charAt(0)}</AvatarFallback>
-                      </Avatar>
-                      <div>
-                        <p className="font-semibold">{user.name}</p>
-                        <p className="text-sm text-muted-foreground">
-                          {user.role}
-                        </p>
-                      </div>
-                    </div>
-                    <Button variant="outline" size="sm" asChild>
-                      <span>Select</span>
-                    </Button>
-                  </div>
-                ))}
-              </CardContent>
-            </>
-          ) : (
-            <form
-              onSubmit={(e) => {
-                e.preventDefault();
-                handleLogin();
-              }}
-            >
-              <CardHeader>
-                <div className="flex items-center gap-4">
-                  <Button
-                    variant="ghost"
-                    size="icon"
-                    onClick={handleBack}
-                    type="button"
-                    className="h-8 w-8"
-                  >
-                    <ArrowLeft className="h-4 w-4" />
-                    <span className="sr-only">Back to user selection</span>
-                  </Button>
-                  <CardTitle>Enter Password</CardTitle>
-                </div>
-              </CardHeader>
-              <CardContent className="space-y-6">
-                <div className="flex items-center gap-4">
-                  <Avatar className="h-16 w-16">
-                    <AvatarImage
-                      src={selectedUser.avatarUrl}
-                      alt={selectedUser.name}
-                    />
-                    <AvatarFallback>
-                      {selectedUser.name.charAt(0)}
-                    </AvatarFallback>
-                  </Avatar>
-                  <div>
-                    <p className="font-semibold text-lg">{selectedUser.name}</p>
-                    <p className="text-sm text-muted-foreground">
-                      {selectedUser.role}
-                    </p>
-                  </div>
-                </div>
-
-                <div className="space-y-2">
-                  <Label htmlFor="password">Password</Label>
-                  <Input
-                    id="password"
-                    type="password"
-                    value={password}
-                    onChange={(e) => setPassword(e.target.value)}
-                    placeholder="Enter your password"
-                    required
-                    autoFocus
-                  />
-                </div>
+                <FormField
+                  control={form.control}
+                  name="email"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>Email</FormLabel>
+                      <FormControl>
+                        <Input
+                          type="email"
+                          placeholder="e.g., david@example.com"
+                          {...field}
+                          autoFocus
+                        />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+                <FormField
+                  control={form.control}
+                  name="password"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>Password</FormLabel>
+                      <FormControl>
+                        <Input
+                          type="password"
+                          placeholder="Enter your password"
+                          {...field}
+                        />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
               </CardContent>
               <CardFooter>
                 <Button type="submit" className="w-full">
@@ -162,7 +122,7 @@ export default function LoginPage() {
                 </Button>
               </CardFooter>
             </form>
-          )}
+          </Form>
         </Card>
       </div>
     </div>
