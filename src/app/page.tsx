@@ -2,6 +2,7 @@
 
 import { useMemo } from "react";
 import { RequestStatus, UserRole } from "@/lib/types";
+import type { BudgetRequest, User, BudgetType } from "@/lib/types";
 import { useAppContext } from "@/app/providers/user-provider";
 import { Header } from "@/components/header";
 import { SummaryCard } from "@/components/summary-card";
@@ -9,6 +10,8 @@ import BudgetRequestList from "@/components/budget-request-list";
 import { Hourglass, CheckCircle2, XCircle, Tag } from "lucide-react";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+
+type EnrichedBudgetRequest = BudgetRequest & { user: User; budgetType: BudgetType };
 
 export default function DashboardPage() {
   const {
@@ -63,11 +66,21 @@ export default function DashboardPage() {
 
   const enrichedRequests = useMemo(() => {
     return requests
-      .map((req) => ({
-        ...req,
-        user: availableUsers.find((u) => u.id === req.userId)!,
-        budgetType: budgetTypes.find((bt) => bt.id === req.budgetTypeId)!,
-      }))
+      .map((req) => {
+        const user = availableUsers.find((u) => u.id === req.userId);
+        const budgetType = budgetTypes.find(
+          (bt) => bt.id === req.budgetTypeId
+        );
+        if (!user || !budgetType) {
+          return null;
+        }
+        return {
+          ...req,
+          user,
+          budgetType,
+        };
+      })
+      .filter((req): req is EnrichedBudgetRequest => req !== null)
       .sort((a, b) => b.createdAt.getTime() - a.createdAt.getTime());
   }, [requests, budgetTypes, availableUsers]);
 
