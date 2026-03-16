@@ -6,6 +6,7 @@ import React, {
   useState,
   useMemo,
   useEffect,
+  useCallback,
 } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import { initialUsers, initialBudgetRequests, budgetTypes } from "@/lib/data";
@@ -14,6 +15,12 @@ import { RequestStatus, UserRole } from "@/lib/types";
 import type { z } from "zod";
 import type { budgetRequestFormSchema } from "@/components/budget-request-form";
 
+interface AddUserData {
+  name: string;
+  email: string;
+  role: UserRole;
+  departmentId?: string;
+}
 interface AppContextType {
   user: User | null;
   setUser: (user: User | null) => void;
@@ -27,6 +34,7 @@ interface AppContextType {
     comments?: string
   ) => void;
   updateUserRole: (userId: string, role: UserRole) => void;
+  addUser: (data: AddUserData) => void;
 }
 
 const AppContext = createContext<AppContextType | undefined>(undefined);
@@ -81,6 +89,28 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     );
   };
 
+  const addUser = useCallback(
+    (data: AddUserData) => {
+      if (!currentUser || currentUser.role !== UserRole.Admin) return;
+
+      const newUser: User = {
+        id: `user-${Date.now()}`,
+        name: data.name,
+        email: data.email,
+        role: data.role,
+        departmentId:
+          data.role === UserRole.Requester ? data.departmentId : undefined,
+        avatarUrl: `https://picsum.photos/seed/${data.name.replace(
+          /\s/g,
+          ""
+        )}/200/200`,
+        password: "password123",
+      };
+      setAvailableUsers((prev) => [...prev, newUser]);
+    },
+    [currentUser]
+  );
+
   const value = useMemo(
     () => ({
       user: currentUser,
@@ -91,8 +121,9 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
       addRequest,
       updateRequestStatus,
       updateUserRole,
+      addUser,
     }),
-    [currentUser, requests, availableUsers]
+    [currentUser, requests, availableUsers, addUser]
   );
 
   return <AppContext.Provider value={value}>{children}</AppContext.Provider>;

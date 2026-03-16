@@ -7,6 +7,7 @@ export enum UserRole {
 export type User = {
   id: string;
   name: string;
+  email: string;
   role: UserRole;
   avatarUrl: string;
   password?: string;
@@ -25,7 +26,7 @@ export type BudgetType = {
 };
 
 export type BudgetRequest = {
-  id: string;
+  id:string;
   userId: string;
   amount: number;
   budgetTypeId: string;

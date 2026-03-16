@@ -5,7 +5,8 @@ import { PlaceHolderImages } from "./placeholder-images";
 export const initialUsers: User[] = [
   {
     id: "user-elec",
-    name: "Elec (Requester)",
+    name: "Elec",
+    email: "elec@example.com",
     role: UserRole.Requester,
     departmentId: "bt-1",
     avatarUrl:
@@ -14,7 +15,8 @@ export const initialUsers: User[] = [
   },
   {
     id: "user-mech",
-    name: "Mech (Requester)",
+    name: "Mech",
+    email: "mech@example.com",
     role: UserRole.Requester,
     departmentId: "bt-2",
     avatarUrl:
@@ -23,7 +25,8 @@ export const initialUsers: User[] = [
   },
   {
     id: "user-ups",
-    name: "Online UPS (Requester)",
+    name: "Online UPS",
+    email: "ups@example.com",
     role: UserRole.Requester,
     departmentId: "bt-3",
     avatarUrl:
@@ -32,7 +35,8 @@ export const initialUsers: User[] = [
   },
   {
     id: "user-tel",
-    name: "Telephone (Requester)",
+    name: "Telephone",
+    email: "telephone@example.com",
     role: UserRole.Requester,
     departmentId: "bt-4",
     avatarUrl:
@@ -41,7 +45,8 @@ export const initialUsers: User[] = [
   },
   {
     id: "user-cctv",
-    name: "CCTV (Requester)",
+    name: "CCTV",
+    email: "cctv@example.com",
     role: UserRole.Requester,
     departmentId: "bt-5",
     avatarUrl:
@@ -51,7 +56,8 @@ export const initialUsers: User[] = [
   },
   {
     id: "user-hw",
-    name: "Hardware (Requester)",
+    name: "Hardware",
+    email: "hardware@example.com",
     role: UserRole.Requester,
     departmentId: "bt-6",
     avatarUrl:
@@ -60,7 +66,8 @@ export const initialUsers: User[] = [
   },
   {
     id: "user-civil",
-    name: "Civil (Requester)",
+    name: "Civil",
+    email: "civil@example.com",
     role: UserRole.Requester,
     departmentId: "bt-7",
     avatarUrl:
@@ -70,7 +77,8 @@ export const initialUsers: User[] = [
   },
   {
     id: "user-approver",
-    name: "David (Approver)",
+    name: "David",
+    email: "david@example.com",
     role: UserRole.Approver,
     avatarUrl:
       PlaceHolderImages.find((p) => p.id === "user-avatar-approver")
@@ -80,6 +88,7 @@ export const initialUsers: User[] = [
   {
     id: "user-admin",
     name: "Supreme Admin",
+    email: "admin@example.com",
     role: UserRole.Admin,
     avatarUrl:
       PlaceHolderImages.find((p) => p.id === "user-avatar-admin")?.imageUrl ??
